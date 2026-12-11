@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>පාර හානි හඳුනාගැනීම | Road Damage AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="flag-bar"></div>
+
+    <div class="wrapper">
+        <header>
+            <div class="header-left">
+                <div class="logo-badge">🛣️</div>
+                <div>
+                    <h1>Road Damage<span> AI</span></h1>
+                    <p>ශ්‍රී ලංකා මාර්ග තත්ත්ව නිරීක්ෂණ පද්ධතිය &nbsp;•&nbsp; Real-Time Road Health Monitor</p>
+                </div>
+            </div>
+            <div id="liveBadge" class="live-badge" style="display:none;">
+                <span class="dot"></span> <span id="liveBadgeText">LIVE</span>
+            </div>
+            <button id="fullscreenBtn" class="fullscreen-btn" type="button" title="Toggle Fullscreen">⛶</button>
+        </header>
+
+        <main class="grid-container">
+            <section class="control-panel">
+                <div class="card">
+                    <h3>Input Source</h3>
+                    <div class="btn-group">
+                        <label class="custom-btn primary">
+                            📷&nbsp; Analyze Image
+                            <input type="file" id="imageInput" accept="image/*" hidden>
+                        </label>
+                        <label class="custom-btn secondary">
+                            🎞️&nbsp; Analyze Video
+                            <input type="file" id="videoInput" accept="video/*" hidden>
+                        </label>
+                        <button id="liveBtn" class="custom-btn live-toggle" type="button">🎥&nbsp; Start Live Camera</button>
+                    </div>
+
+                    <div class="conf-control">
+                        <label for="confSlider">Detection Sensitivity <span id="confValue">80%</span></label>
+                        <input type="range" id="confSlider" min="10" max="90" value="80">
+                        <p class="conf-hint">Higher = catches more, including subtle damage (may include a few false positives). Lower = only very obvious damage.</p>
+                    </div>
+
+                    <div id="loader" class="loader" style="display: none;">
+                        <span class="spinner"></span> Loading video...
+                    </div>
+                    <div id="fpsCounter" class="fps-counter" style="display:none;"></div>
+                </div>
+
+                <div class="card stats-card">
+                    <h3>Detections Found</h3>
+                    <div class="total-stat">
+                        <span>Total Defects</span>
+                        <b id="dTotal">0</b>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat d00"><span>Longitudinal</span> <b id="d00">0</b></div>
+                        <div class="stat d10"><span>Transverse</span> <b id="d10">0</b></div>
+                        <div class="stat d20"><span>Alligator</span> <b id="d20">0</b></div>
+                        <div class="stat d40"><span>Pothole</span> <b id="d40">0</b></div>
+                    </div>
+                </div>
+
+                <div class="card condition-card">
+                    <h3>Road Condition</h3>
+                    <button id="conditionBtn" class="custom-btn primary" type="button">📊&nbsp; Calculate Road Condition</button>
+                    <div id="conditionResult" class="condition-result" style="display:none;">
+                        <div class="condition-title">AI-Based Road Condition Score</div>
+
+                        <div class="condition-percent"><span id="conditionScoreValue">--</span><small> / 100</small></div>
+                        <div class="condition-label" id="conditionLabel">—</div>
+                        <div class="condition-bar-track"><div class="condition-bar-fill" id="conditionBarFill"></div></div>
+
+                        <div class="distress-points">Distress Points: <b id="distressPointsValue">0</b></div>
+
+                        <div class="breakdown">
+                            <div class="breakdown-title">Defect Breakdown (unique defects)</div>
+                            <div class="breakdown-row"><span>Longitudinal</span><b id="breakdownD00">0</b></div>
+                            <div class="breakdown-row"><span>Transverse</span><b id="breakdownD10">0</b></div>
+                            <div class="breakdown-row"><span>Alligator</span><b id="breakdownD20">0</b></div>
+                            <div class="breakdown-row"><span>Pothole</span><b id="breakdownD40">0</b></div>
+                        </div>
+
+                        <p class="condition-disclaimer">AI-Based Road Condition Score is a simplified project-specific indicator based on detected pavement distress types. It is not an official ASTM PCI calculation.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="display-panel card">
+                <div class="screen" id="screenWrap">
+                    <video id="mainVideo" playsinline></video>
+                    <canvas id="overlayCanvas"></canvas>
+                    <img id="imageResult" style="display: none;">
+                    <div id="emptyState">
+                        <div class="empty-icon">🚧</div>
+                        <p>System Ready — රූපයක්, වීඩියෝවක් හෝ Live Camera එක ආරම්භ කරන්න</p>
+                    </div>
+                    <div id="errorBanner" class="error-banner" style="display:none;"></div>
+                </div>
+            </section>
+
+            <!-- Hidden helper canvas used only to grab a still frame from mainVideo to send to the server -->
+            <canvas id="captureCanvas" style="display:none;"></canvas>
+        </main>
+
+        <footer>Made in 🇱🇰 Sri Lanka &nbsp;•&nbsp; YOLO Powered Road Damage Detection</footer>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
