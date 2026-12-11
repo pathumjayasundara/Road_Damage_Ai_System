@@ -82,9 +82,22 @@ Colombo 07 → Town Hall → Viharamahadevi Park → C.W.W. Kannangara Mawatha
 
 > ⚠️ This is an **initial prototype field test**, not an official engineering road survey or a statistical validation of model accuracy.
 
-<!-- Add your screenshots / demo GIF here -->
-<!-- ![Dashboard](docs/dashboard.png) -->
-<!-- ![Colombo test](docs/colombo-test.gif) -->
+### 🎬 Real-World Test Demo Video
+
+<p align="center">
+  <a href="https://www.linkedin.com/feed/update/urn:li:activity:7509529295942369280/">
+    <img src="docs/demo-thumbnail.png" alt="Road Damage AI – Colombo real-world test demo (click to watch on LinkedIn)" width="800">
+  </a>
+  <br>
+  <a href="https://www.linkedin.com/feed/update/urn:li:activity:7509529295942369280/">
+    <img src="https://img.shields.io/badge/▶%20Watch%20Demo-LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="Watch demo on LinkedIn">
+  </a>
+</p>
+
+<!-- OPTIONAL: play the video directly inside GitHub.
+     Edit this README on GitHub, drag & drop your demo .mp4 (max 100 MB) here,
+     and GitHub will paste a link like the one below. It plays inline. -->
+<!-- https://github.com/user-attachments/assets/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx -->
 
 ---
 
